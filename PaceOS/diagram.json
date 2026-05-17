@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Aaron T",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -80, "left": 150, "attrs": {} },
+    { "type": "chip-mpu6050", "id": "imu", "top": 120, "left": 150, "attrs": {} },
+    { "type": "wokwi-led", "id": "buzz_led", "top": 50, "left": -100, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "btn_rep", "top": 20, "left": 150, "attrs": { "color": "green", "label": "DO A REP" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "oled:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "oled:GND", "black", [ "v0" ] ],
+    [ "esp:22", "oled:SCL", "cyan", [ "v0" ] ],
+    [ "esp:21", "oled:SDA", "green", [ "v0" ] ],
+    [ "esp:3V3", "imu:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "imu:GND", "black", [ "v0" ] ],
+    [ "esp:22", "imu:SCL", "cyan", [ "v0" ] ],
+    [ "esp:21", "imu:SDA", "green", [ "v0" ] ],
+    [ "esp:2", "buzz_led:A", "orange", [ "v0" ] ],
+    [ "esp:GND.1", "buzz_led:C", "black", [ "v0" ] ],
+    [ "esp:4", "btn_rep:2.L", "green", [ "v0" ] ],
+    [ "esp:GND.1", "btn_rep:1.L", "black", [ "v0" ] ]
+  ]
+}
